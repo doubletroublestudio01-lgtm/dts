@@ -81,7 +81,7 @@ export const POST_QUERY = defineQuery(`
     canonicalUrl,
     viewCount,
 
-  
+    "bodyText": pt::text(body),
 
     "excerpt": coalesce(
       excerpt,
