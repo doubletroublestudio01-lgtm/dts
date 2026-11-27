@@ -39,8 +39,7 @@ export const POSTS_QUERY = defineQuery(`
     readCount,
     viewCount,
 
-    "bodyText": pt::text(body),
-
+    
     "excerpt": coalesce(
       excerpt,
       pt::text(body)[0...170]
@@ -82,7 +81,7 @@ export const POST_QUERY = defineQuery(`
     canonicalUrl,
     viewCount,
 
-    "bodyText": pt::text(body),
+  
 
     "excerpt": coalesce(
       excerpt,

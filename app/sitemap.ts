@@ -6,8 +6,7 @@ import { SITE } from "@/lib/site";
 import { client } from "@/sanity/lib/client";
 import { BLOG_SITEMAP_QUERY } from "@/sanity/lib/queries";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+export const revalidate = 3600;
 
 type SitemapBlogPost = {
   slug: string;
@@ -17,19 +16,17 @@ type SitemapBlogPost = {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date().toISOString();
 
-  const blogPosts = await client.fetch<SitemapBlogPost[]>(
-    BLOG_SITEMAP_QUERY,
-    { now },
-    {
-      cache: "no-store",
-    }
-  );
+ const blogPosts = await client.fetch<SitemapBlogPost[]>(
+  BLOG_SITEMAP_QUERY,
+  { now },
+  {
+    next: {
+      revalidate: 3600,
+    },
+  }
+);
 
-  console.log("SITEMAP BLOG COUNT:", blogPosts.length);
-  console.log(
-    "SITEMAP BLOG SLUGS:",
-    blogPosts.map((post) => post.slug)
-  );
+
 
   const staticPages: MetadataRoute.Sitemap = [
     {

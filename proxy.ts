@@ -1,3 +1,4 @@
+
 import { NextRequest, NextResponse } from "next/server";
 
 const blogRedirects: Record<string, string> = {
@@ -22,7 +23,6 @@ export function proxy(request: NextRequest) {
 
   const destination = blogRedirects[normalizedPath];
 
-  // Redirect old blog paths directly to their final URLs.
   if (destination) {
     const url = request.nextUrl.clone();
     url.pathname = destination;
@@ -30,7 +30,6 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 308);
   }
 
-  // Remove trailing slashes from other page URLs.
   if (
     pathname !== normalizedPath &&
     !pathname.startsWith("/.well-known/") &&
@@ -44,3 +43,8 @@ export function proxy(request: NextRequest) {
 
   return NextResponse.next();
 }
+export const config = {
+  matcher: [
+    "/((?!api|_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|.*\\..*).*)",
+  ],
+};
